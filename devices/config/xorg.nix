@@ -119,41 +119,46 @@ in
           enable = true;
           background = ./assets/wallpaper.jpg;
           greeters.webkit2 = {
-            enable = false;
+            enable = true;
             detectThemeErrors = false;
             debugMode = true;
+            # webkitTheme = fetchTarball {
+            #   url = "https://github.com/NoiSek/Aether/archive/v2.2.2.tar.gz";
+            #   sha256 = "1mcfxmniybksw0xkaih15az6jnl4v7s3rqnkli4lmmmk8yr4385z";
+            # };
+            # webkitTheme = fetchTarball {
+            #   url = "https://github.com/Litarvan/lightdm-webkit-theme-litarvan/releases/download/v3.0.0/lightdm-webkit-theme-litarvan-3.0.0.tar.gz";
+            #   sha256 = "0q0r040vxg1nl51wb3z3r0pl7ymhyhp1lbn2ggg7v3pa563m4rrv";
+            # };
             webkitTheme = pkgs.fetchzip {
               stripRoot = false;
-              url = "https://github.com/wochap/lightdm-webkit2-theme-glorious/archive/7ce9c6c04a5676481fff03d585efa6c97bd40ad2.zip";
-              sha256 = "0zl1fcbwfhlpjxn2zq50bffsvgkp49ch0k2djyhkbnih2fbqdykm";
-            };
-            branding = {
-              userImage = ./assets/profile.jpg;
+              url = "https://github.com/manilarome/lightdm-webkit2-theme-glorious/releases/download/v2.0.5/lightdm-webkit2-theme-glorious-2.0.5.tar.gz";
+              sha256 = "1y2jln72dabhzisrdb7fi0rkqv54paa8h9q0r8h7g9050ahp9bsf";
             };
           };
-          greeters.gtk = {
-            enable = true;
-            cursorTheme.name = "capitaine-cursors";
-            cursorTheme.package = pkgs.capitaine-cursors;
-            iconTheme.name = "WhiteSur-dark";
-            iconTheme.package = localPkgs.whitesur-dark-icons;
-            theme.name = "WhiteSur-dark";
-            theme.package = localPkgs.whitesur-dark-theme;
-            cursorTheme.size = 24;
-            extraConfig = ''
-              font-name=Roboto 9
-            '';
-            indicators = [
-              "~host"
-              "~spacer"
-              "~clock"
-              "~spacer"
-              "~session"
-              "~language"
-              "~a11y"
-              "~power"
-            ];
-          };
+          # greeters.gtk = {
+          #   enable = true;
+          #   cursorTheme.name = "capitaine-cursors";
+          #   cursorTheme.package = pkgs.capitaine-cursors;
+          #   iconTheme.name = "WhiteSur-dark";
+          #   iconTheme.package = localPkgs.whitesur-dark-icons;
+          #   theme.name = "WhiteSur-dark";
+          #   theme.package = localPkgs.whitesur-dark-theme;
+          #   cursorTheme.size = 24;
+          #   extraConfig = ''
+          #     font-name=Roboto 9
+          #   '';
+          #   indicators = [
+          #     "~host"
+          #     "~spacer"
+          #     "~clock"
+          #     "~spacer"
+          #     "~session"
+          #     "~language"
+          #     "~a11y"
+          #     "~power"
+          #   ];
+          # };
         };
       };
     };
