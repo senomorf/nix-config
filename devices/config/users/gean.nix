@@ -1,12 +1,9 @@
 { config, pkgs, ... }:
 
-let
-  isDarwin = config._displayServer == "darwin";
-in
 {
   imports = [
     # Include configuration
-    if isDarwin then ./config/default-darwin.nix else ./config/default.nix
+    ./config/default.nix
   ];
 
   config = {
