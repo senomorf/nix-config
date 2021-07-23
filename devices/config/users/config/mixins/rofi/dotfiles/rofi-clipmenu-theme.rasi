@@ -1,14 +1,19 @@
 configuration {
 	sidebar-mode: false;
   dpi: 0;
-  font: "Inter 11";
+  font: "Inter Regular 12";
   fullscreen: false;
   hide-scrollbar: false;
 }
 
 * {
-  var-window-bg: #1e2127;
-  var-window-border-color: #282e3a;
+  var-bg: #282a36;
+  var-fg: #f8f8f2;
+  var-bg-selection: #44475a;
+  var-fg-selection: #bd93f9;
+  var-input-placeholder-color: #6272a4;
+  var-primary-color: #8be9fd;
+  var-window-border-color: #44475a;
 
   font: inherit;
   background-color: inherit;
@@ -16,17 +21,17 @@ configuration {
 }
 
 window {
-  background-color: @var-window-bg;
+  background-color: @var-bg;
   border-color: @var-window-border-color;
+  text-color: @var-fg;
   border: 3px;
   location: center;
   transparency: "real";
   width: 30em;
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 mainbox {
-  background-color: inherit;
   children: [ inputbar, listview ];
 }
 
@@ -35,49 +40,41 @@ listview {
   cycle: false;
   dynamic: true;
   layout: vertical;
-  lines: 10;
-  padding: 0.35em;
-  spacing: 0.1em;
+  lines: 6;
+  padding: 0;
+  spacing: 0;
 }
 
 inputbar {
 	children: [ entry ];
   expand: false;
   margin: 0;
-  padding: 0.4em 0.35em 0.35em;
+  padding: 0;
 }
 
 entry {
   blink: true;
   expand: true;
-  font: "Inter semibold 14";
   horizontal-align: 0;
-  padding: 0.5em 0.35em;
-  placeholder-color: #5C6370;
-  placeholder: "Search";
-  text-color: #ABB2BF;
+  font: "Inter Regular 22";
+  padding: 1em 40px 1.7em;
+  placeholder-color: @var-input-placeholder-color;
+  placeholder: "";
 }
 
 element {
-  border-radius: 0.25em;
   children: [element-text];
-  padding: 0.5em 0.35em;
-  text-color: #5C6370;
-  // border: 3px;
-  // border-color: @var-window-bg;
+  padding: 0.6em 40px;
 }
 
 element-text {
   expand: true;
-  highlight: inherit;
+  highlight: none #8be9fd;
   horizontal-align: 0;
   vertical-align: 0.5;
 }
 
 element selected {
-  // background-color: #ff1901;
-  // text-color: #2e0301;
-  // border-color: #cb1401;
-  background-color: #282c34;
-  text-color: #ABB2BF;
+  background-color: @var-bg-selection;
+  text-color: @var-fg-selection;
 }
