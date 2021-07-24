@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = with lib; {
-    description = "WhiteSur dark icon theme.";
-    homepage = "https://github.com/wochap/whitesur-dark-icon-theme";
+    description = "WhiteSur dark icons.";
+    homepage = "https://github.com/wochap/whitesur-dark-icons";
   };
 }
