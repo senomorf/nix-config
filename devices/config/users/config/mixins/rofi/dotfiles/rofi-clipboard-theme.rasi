@@ -70,7 +70,7 @@ entry {
   blink: true;
   expand: true;
   horizontal-align: 0;
-  font: "Inter Regular 22";
+  font: "Inter Medium 22";
   padding: 1em 0 1.7em;
   margin: 0 19px 0 0;
   placeholder-color: @var-input-placeholder-color;
