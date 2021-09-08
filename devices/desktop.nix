@@ -40,7 +40,14 @@ in
     # changes in each release.
     home-manager.users.${userName}.home.stateVersion = "21.03";
 
+    home-manager.users.${userName} = {
+      xresources.properties = {
+        "Xft.dpi" = dpi;
+      };
+    };
+
     boot = {
+      kernelPackages = pkgs.linuxPackages_latest;
       loader = {
         grub.enable = false;
         systemd-boot.enable = true;
