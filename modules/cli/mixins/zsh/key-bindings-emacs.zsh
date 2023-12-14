@@ -51,15 +51,15 @@ function kill-blank-word() {
     zle -f kill
 }
 zle -N kill-blank-word
-# [Alt-Backspace] - delete forward-word
+# [Alt-Backspace] - delete backward word
 bindkey -M emacs '^[^?' backward-kill-word
-# [Alt+Shift-Backspace] - delete the entire backward-word
+# [Alt+Shift-Backspace] - delete the entire backward word
 # TODO: find Alt+Shift-Backspace keycode
 # HACK: kitty sends alt+shift+h instead of alt+shift+backspace
 bindkey -M emacs '^[^H' backward-kill-blank-word
-# [Alt-Delete] - delete forward-word
+# [Alt-Delete] - delete forward word
 bindkey -M emacs '^[[3;3~' kill-word
-# [Alt+Shift-Delete] - delete the entire forward-word
+# [Alt+Shift-Delete] - delete the entire forward word
 bindkey -M emacs '^[[3;4~' kill-blank-word
 # [Alt-f] - move forward one word
 bindkey -M emacs "^[f" forward-word
@@ -115,21 +115,21 @@ bindkey -M menuselect "${terminfo[kcud1]}" history-substring-search-down
 bindkey -M emacs '^[p' push-line-or-edit
 
 # [Alt+u p] - run pro func
-bindkey '^[up' pro
+bindkey -M emacs '^[up' pro
 # [Alt+u a] - run apro func
-bindkey '^[ua' apro
+bindkey -M emacs '^[ua' apro
 # [Alt+u o] - run opro func
-bindkey '^[uo' opro
+bindkey -M emacs '^[uo' opro
 
 function .recover-line() { LBUFFER+=$ZLE_LINE_ABORTED }
 zle -N .recover-line
 # [Alt+g] - recover last line aborted
-bindkey -M emacs '^[g' recover-line
+bindkey -M emacs '^[g' .recover-line
 
 # [Alt-V] - show the next key combo's terminal code and state what it does.
-bindkey '^[v' describe-key-briefly
+bindkey -M emacs '^[v' describe-key-briefly
 
 # [Alt-W] - type a widget name and press Enter to see the keys bound to it.
 # type part of a widget name and press Enter for autocompletion.
-bindkey '^[w' where-is
+bindkey -M emacs '^[w' where-is
 
