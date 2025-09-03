@@ -218,6 +218,7 @@
       nixosConfigurations = {
         gdesktop = mkNixosSystem inputs.nixpkgs "x86_64-linux" "gdesktop";
         glegion = mkNixosSystem inputs.nixpkgs "x86_64-linux" "glegion";
+        nyx = mkNixosSystem inputs.nixpkgs "x86_64-linux" "nyx";
       };
     };
 }
